@@ -74,6 +74,60 @@ function showResults() {
     data.push(total);
     data.push(percentage);
     flag = true;
+
+    // ---- Subject Analysis ----
+    // ❌ ISSUE: Hardcoded subject names array (duplicates HTML labels)
+    // ❌ ISSUE: Repeats Number() conversion already done above
+    // ❌ ISSUE: Poor variable names (n1, n2, etc.)
+    var n1 = Number(sub1);
+    var n2 = Number(sub2);
+    var n3 = Number(sub3);
+    var n4 = Number(sub4);
+    var n5 = Number(sub5);
+
+    var subjectNames = ["Mathematics", "Science", "English", "History", "Computer Science"];
+    var allMarks = [n1, n2, n3, n4, n5];
+
+    // ❌ ISSUE: Manual loop to find max – could use Math.max(...allMarks)
+    var highest = allMarks[0];
+    var highestIndex = 0;
+    for (var i = 0; i < allMarks.length; i++) {
+        if (allMarks[i] > highest) {
+            highest = allMarks[i];
+            highestIndex = i;
+        }
+    }
+
+    // ❌ ISSUE: Duplicate loop pattern – same logic copy-pasted for min
+    var lowest = allMarks[0];
+    var lowestIndex = 0;
+    for (var j = 0; j < allMarks.length; j++) {
+        if (allMarks[j] < lowest) {
+            lowest = allMarks[j];
+            lowestIndex = j;
+        }
+    }
+
+    console.log("Best subject: " + subjectNames[highestIndex]);
+    console.log("Weakest subject: " + subjectNames[lowestIndex]);
+
+    document.getElementById("bestSubject").innerHTML = subjectNames[highestIndex];
+    document.getElementById("bestMarks").innerHTML = highest + " / 100";
+    document.getElementById("worstSubject").innerHTML = subjectNames[lowestIndex];
+    document.getElementById("worstMarks").innerHTML = lowest + " / 100";
+
+    // ❌ ISSUE: Hardcoded remark thresholds, duplicates grade logic
+    var remarkText = "";
+    if (percentage >= 90) {
+        remarkText = "Outstanding performance! Keep it up! 🌟";
+    } else if (percentage >= 70) {
+        remarkText = "Great job! You're doing well. 👍";
+    } else if (percentage >= 50) {
+        remarkText = "You passed, but there's room for improvement. 📚";
+    } else {
+        remarkText = "You need to work harder. Don't give up! 💪";
+    }
+    document.getElementById("remark").innerHTML = remarkText;
 }
 
 // Reset form
