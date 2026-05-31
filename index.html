@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A simple student marks calculator to compute total, percentage, and grade.">
+    <title>Student Marks Calculator</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>📊 Student Marks Calculator</h1>
+        <p class="subtitle">Enter your marks for each subject (out of 100)</p>
+
+        <div class="form-section">
+            <div class="input-group">
+                <label for="subject1">Mathematics</label>
+                <input type="text" id="subject1" placeholder="Enter marks">
+            </div>
+            <div class="input-group">
+                <label for="subject2">Science</label>
+                <input type="text" id="subject2" placeholder="Enter marks">
+            </div>
+            <div class="input-group">
+                <label for="subject3">English</label>
+                <input type="text" id="subject3" placeholder="Enter marks">
+            </div>
+            <div class="input-group">
+                <label for="subject4">History</label>
+                <input type="text" id="subject4" placeholder="Enter marks">
+            </div>
+            <div class="input-group">
+                <label for="subject5">Computer Science</label>
+                <input type="text" id="subject5" placeholder="Enter marks">
+            </div>
+
+            <button id="calculateBtn">Calculate Results</button>
+            <button id="resetBtn">Reset</button>
+        </div>
+
+        <div class="results-section" id="resultsSection" style="display: none;">
+            <h2>Results</h2>
+            <div class="results-grid">
+                <div class="result-card">
+                    <span class="result-label">Total Marks</span>
+                    <span class="result-value" id="totalMarks">-</span>
+                </div>
+                <div class="result-card">
+                    <span class="result-label">Percentage</span>
+                    <span class="result-value" id="percentage">-</span>
+                </div>
+                <div class="result-card">
+                    <span class="result-label">Grade</span>
+                    <span class="result-value" id="grade">-</span>
+                </div>
+                <div class="result-card">
+                    <span class="result-label">Result</span>
+                    <span class="result-value" id="result">-</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts loaded in order -->
+    <script src="js/utils.js"></script>
+    <script src="js/calculator.js"></script>
+    <script src="js/grades.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>
